@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Saloon.Api/Saloon.Api.csproj" />
+  <Project Path="Saloon.Application/Saloon.Application.csproj" />
+  <Project Path="Saloon.Domain/Saloon.Domain.csproj" />
+  <Project Path="Saloon.Infrastructure/Saloon.Infrastructure.csproj" />
+  <Project Path="Saloon.Tests/Saloon.Tests.csproj" />
+</Solution>
