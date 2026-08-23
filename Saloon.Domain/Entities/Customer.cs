@@ -16,5 +16,7 @@ namespace Saloon.Domain.Entities
         public DateTime CreatedAt {  get; set; }
         public DateTime? ModidfiedAt { get; set; }
         public User user { get; set; } = null!;
+        public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
+        public ICollection<Review> Reviews { get; set; } = new List<Review>();
     }
 }

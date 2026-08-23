@@ -55,13 +55,29 @@ namespace Saloon.Infrastructure.Configurations
         {
             builder.ToTable("DeviceTokens");
             builder.HasKey(d => d.id);
-
             builder.Property(d => d.Token).IsRequired().HasMaxLength(500);
             builder.Property(d => d.platform).HasMaxLength(20);
             builder.HasIndex(d => d.Token).IsUnique();
 
             builder.HasOne(d => d.user).WithMany()
                 .HasForeignKey(d => d.userId).OnDelete(DeleteBehavior.Cascade);
+        }
+    }
+    public class RefreshTokenConfiguration : IEntityTypeConfiguration<RefreshToken>
+    {
+        public void Configure(EntityTypeBuilder<RefreshToken> builder)
+        {
+            builder.ToTable("RefreshTokens");
+            builder.HasKey(r => r.id);
+            builder.Property(r => r.TokenHash).IsRequired().HasMaxLength(128);
+            builder.Property(r => r.ReplacedByTokenHash).HasMaxLength(128);
+            builder.Property(r => r.CreatedbyIp).HasMaxLength(64);
+
+            builder.HasIndex(r => r.TokenHash).IsUnique();
+            builder.HasIndex(r => new { r.userId, r.ExipresAt });
+
+            builder.HasOne(r => r.user).WithMany(u => u.RefreshTokens)
+                .HasForeignKey(r => r.userId).OnDelete(DeleteBehavior.Cascade);
         }
     }
 }
